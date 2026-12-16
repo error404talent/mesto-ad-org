@@ -6,7 +6,8 @@
   Из index.js не допускается что то экспортировать
 */
 import { enableValidation, clearValidation } from "./components/validation.js";
-import { initialCards } from "./cards.js";
+import { getUserInfo, getCardList, setUserInfo } from "./components/api.js";
+//import { initialCards } from "./cards.js";
 import { createCardElement, deleteCard, likeCard } from "./components/card.js";
 import { openModalWindow, closeModalWindow, setCloseModalWindowEventListeners } from "./components/modal.js";
 
@@ -122,19 +123,39 @@ openCardFormButton.addEventListener("click", () => {
   openModalWindow(cardFormModalWindow);
 });
 
-// отображение карточек
-initialCards.forEach((data) => {
-  placesWrap.append(
-    createCardElement(data, {
-      onPreviewPicture: handlePreviewPicture,
-      onLikeIcon: likeCard,
-      onDeleteCard: deleteCard,
-    })
-  );
-});
+// // отображение карточек
+// initialCards.forEach((data) => {
+//   placesWrap.append(
+//     createCardElement(data, {
+//       onPreviewPicture: handlePreviewPicture,
+//       onLikeIcon: likeCard,
+//       onDeleteCard: deleteCard,
+//     })
+//   );
+// });
 
 //настраиваем обработчики закрытия попапов
 const allPopups = document.querySelectorAll(".popup");
 allPopups.forEach((popup) => {
   setCloseModalWindowEventListeners(popup);
 });
+
+Promise.all([getCardList(), getUserInfo()])
+  .then(([cards, userData]) => {
+    profileTitle.textContent = userData.name;
+    profileDescription.textContent = userData.about;
+    profileAvatar.style.backgroundImage = `url(${userData.avatar})`;
+
+    cards.forEach((data) => {
+      placesWrap.append(
+        createCardElement(data, {
+          onPreviewPicture: handlePreviewPicture,
+          onLikeIcon: likeCard,
+          onDeleteCard: deleteCard,
+        })
+      );
+    });
+  })
+  .catch((err) => {
+    console.log(err);
+  });
