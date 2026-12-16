@@ -8,7 +8,7 @@
 import { enableValidation, clearValidation } from "./components/validation.js";
 import { getUserInfo, getCardList, setUserInfo,addCard, deleteCardFromServer,setUserAvatar, changeLikeCardStatus} from "./components/api.js";
 //import { initialCards } from "./cards.js";
-import { createCardElement, deleteCard, likeCard , setLikeCount,} from "./components/card.js";
+import { createCardElement, deleteCard, likeCard , setLikeCount,isCardLiked} from "./components/card.js";
 import { openModalWindow, closeModalWindow, setCloseModalWindowEventListeners } from "./components/modal.js";
 
 
@@ -193,14 +193,14 @@ const handleProfileFormSubmit = (evt) => {
     .then((userData) => {
       profileTitle.textContent = userData.name;
       profileDescription.textContent = userData.about;
-      submitButton.textContent = initialButtonText;
-      submitButton.disabled = false;
       closeModalWindow(profileFormModalWindow);
     })
     .catch((err) => {
-       submitButton.textContent = initialButtonText;
-       submitButton.disabled = false;
       console.log(err);
+    })
+     .finally(() => {
+      submitButton.textContent = initialButtonText;
+      submitButton.disabled = false;
     });
 };
 
@@ -227,18 +227,20 @@ const handleAvatarFromSubmit = (evt) => {
       profileAvatar.style.backgroundImage = `url(${userData.avatar})`;
 
       avatarForm.reset();
-      clearValidation(avatarForm, validationSettings);
+      
 
-      submitButton.textContent = initialButtonText;
-      submitButton.disabled = false;
+   
 
       closeModalWindow(avatarFormModalWindow);
     })
     .catch((err) => {
-      submitButton.textContent = initialButtonText;
-      submitButton.disabled = false;
+    
       console.log(err);
-    });
+    })
+    .finally(() => {
+    submitButton.textContent = initialButtonText;
+    submitButton.disabled = false;
+});
 };
 
 // const handleCardFormSubmit = (evt) => {
@@ -290,24 +292,24 @@ const handleCardFormSubmit = (evt) => {
       );
 
       cardForm.reset();
-      clearValidation(cardForm, validationSettings);
+      
 
-      submitButton.textContent = initialButtonText;
-      submitButton.disabled = false;
+    
 
       closeModalWindow(cardFormModalWindow);
     })
     .catch((err) => {
-      submitButton.textContent = initialButtonText;
-      submitButton.disabled = false;
+   
       console.log(err);
-    });
+    })
+    .finally(() => {
+    submitButton.textContent = initialButtonText;
+    submitButton.disabled = false;
+});
 };
 
 const handleLikeCardClick = (likeButton, cardElement, cardId) => {
-  const isLiked = likeButton.classList.contains(
-    "card__like-button_is-active"
-  );
+  const isLiked = isCardLiked(likeButton);
 
   changeLikeCardStatus(cardId, isLiked)
     .then((cardData) => {
@@ -343,7 +345,7 @@ profileAvatar.addEventListener("click", () => {
 
 openCardFormButton.addEventListener("click", () => {
   cardForm.reset();
-  clearValidation(avatarForm, validationSettings);
+  clearValidation(cardForm, validationSettings);
   openModalWindow(cardFormModalWindow);
 });
 

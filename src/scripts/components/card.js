@@ -1,7 +1,22 @@
 import { deleteCardFromServer } from "./api.js";
 
-export const likeCard = (likeButton) => {
-  likeButton.classList.toggle("card__like-button_is-active");
+// export const likeCard = (likeButton) => {
+//   if (isLiked) {
+//     likeButton.classList.toggle("card__like-button_is-active");
+//  } else {  
+//    likeButton.classList.remove("card__like-button_is-active");
+//  }
+// };
+
+export const likeCard = (likeButton, isLiked) => {
+  likeButton.classList.toggle(
+    "card__like-button_is-active",
+    isLiked
+  );
+};
+
+export const isCardLiked = (likeButton) => {
+  return likeButton.classList.contains("card__like-button_is-active");
 };
 
 export const setLikeCount = (cardElement, count) => {
