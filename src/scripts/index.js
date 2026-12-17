@@ -50,6 +50,16 @@ const addInfoItem = (term, description) => {
   infoModalInfo.append(infoItem);
 };
 
+const handleDeleteCard = (cardElement, cardId) => {
+  deleteCardFromServer(cardId)
+    .then(() => {
+      deleteCard(cardElement);
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
 const calculateCardStatistics = (cards) => {
   const uniqueUsers = new Set();
   const likesByUser = {};
@@ -286,7 +296,7 @@ const handleCardFormSubmit = (evt) => {
         createCardElement(cardData, {
           onPreviewPicture: handlePreviewPicture,
           onLikeIcon: handleLikeCardClick,
-          onDeleteCard: deleteCard,
+          onDeleteCard: handleDeleteCard,
           userId: cardData.owner._id,
         })
       );
@@ -378,7 +388,7 @@ Promise.all([getCardList(), getUserInfo()])
         createCardElement(data, {
           onPreviewPicture: handlePreviewPicture,
           onLikeIcon: handleLikeCardClick,
-          onDeleteCard: deleteCard,
+          onDeleteCard: handleDeleteCard,
           userId: userId,
         })
       );

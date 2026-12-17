@@ -1,4 +1,4 @@
-import { deleteCardFromServer } from "./api.js";
+//import { deleteCardFromServer } from "./api.js";
 
 // export const likeCard = (likeButton) => {
 //   if (isLiked) {
@@ -27,14 +27,18 @@ export const setLikeCount = (cardElement, count) => {
 //   cardElement.remove();
 // };
 
-export const deleteCard = (cardElement, cardId) => {
-  deleteCardFromServer(cardId)
-    .then(() => {
-      cardElement.remove();
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+// export const deleteCard = (cardElement, cardId) => {
+//   deleteCardFromServer(cardId)
+//     .then(() => {
+//       cardElement.remove();
+//     })
+//     .catch((err) => {
+//       console.log(err);
+//     });
+// };
+
+export const deleteCard = (cardElement) => {
+  cardElement.remove();
 };
 
 const getTemplate = () => {
